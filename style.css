@@ -1,0 +1,272 @@
+/* ==========================================
+CALL OF DOODIE - MAIN STYLES
+========================================== */
+
+* {
+box-sizing: border-box;
+}
+
+html,
+body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
+background: #15191b;
+font-family: Arial, Helvetica, sans-serif;
+color: white;
+}
+
+body {
+position: relative;
+}
+
+/* ==========================================
+GAME CANVAS
+========================================== */
+
+canvas {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+display: block;
+z-index: 0;
+}
+
+/* ==========================================
+HUD
+========================================== */
+
+#hud {
+position: fixed;
+inset: 0;
+z-index: 5;
+pointer-events: none;
+}
+
+#hud > * {
+pointer-events: none;
+}
+
+#health,
+#ammo,
+#reserve,
+#kills,
+#cash,
+#wave {
+font-weight: bold;
+}
+
+/* ==========================================
+CROSSHAIR
+========================================== */
+
+#crosshair {
+position: fixed;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+color: white;
+font-size: 28px;
+font-weight: bold;
+z-index: 6;
+pointer-events: none;
+user-select: none;
+}
+
+/* ==========================================
+MESSAGE
+========================================== */
+
+#message {
+position: fixed;
+top: 18%;
+left: 50%;
+transform: translateX(-50%);
+color: #ffd27a;
+font-size: 20px;
+font-weight: bold;
+text-shadow: 0 2px 5px black;
+z-index: 7;
+pointer-events: none;
+text-align: center;
+}
+
+/* ==========================================
+START / PAUSE SCREEN
+========================================== */
+
+#screen {
+position: fixed;
+inset: 0;
+z-index: 100;
+display: grid;
+place-items: center;
+background: rgba(0, 0, 0, 0.78);
+pointer-events: auto;
+user-select: none;
+}
+
+/* ==========================================
+MENU PANEL
+========================================== */
+
+.panel {
+width: min(90%, 440px);
+padding: 38px 30px;
+text-align: center;
+background: #202629;
+border: 1px solid #53605e;
+border-radius: 24px;
+box-shadow: 0 15px 50px rgba(0, 0, 0, 0.65),
+0 0 0 6px rgba(83, 96, 94, 0.12);
+pointer-events: auto;
+}
+
+.panel h1 {
+margin: 0 0 14px;
+color: #e9eceb;
+font-size: clamp(30px, 6vw, 46px);
+font-weight: 900;
+letter-spacing: 3px;
+}
+
+.panel p {
+margin: 0 0 28px;
+color: #aeb8b5;
+font-size: 15px;
+line-height: 1.5;
+}
+
+/* ==========================================
+START / RESUME BUTTON
+========================================== */
+
+#start {
+position: relative;
+z-index: 102;
+display: inline-block;
+min-width: 190px;
+padding: 15px 28px;
+border: none;
+border-radius: 14px;
+background: #b63b32;
+color: white;
+font-size: 16px;
+font-weight: 900;
+letter-spacing: 2px;
+cursor: pointer;
+pointer-events: auto;
+user-select: none;
+transition:
+background 0.15s ease,
+transform 0.15s ease;
+}
+
+#start:hover {
+background: #d34b40;
+transform: translateY(-2px);
+}
+
+#start:active {
+background: #963027;
+transform: translateY(1px);
+}
+
+#start:focus-visible {
+outline: 3px solid white;
+outline-offset: 4px;
+}
+
+button {
+border-radius: 14px;
+}
+
+#shop {
+display: none;
+position: fixed;
+inset: 0;
+z-index: 110;
+place-items: center;
+background: rgba(0, 0, 0, 0.82);
+pointer-events: auto;
+}
+
+.shop-panel {
+width: min(92%, 520px);
+padding: 28px;
+text-align: center;
+background: #202629;
+border: 1px solid #53605e;
+border-radius: 24px;
+box-shadow: 0 15px 50px rgba(0, 0, 0, 0.65);
+}
+
+.shop-panel h2 {
+margin: 0 0 8px;
+letter-spacing: 3px;
+}
+
+#shop-cash {
+color: #ffd27a;
+font-weight: bold;
+}
+
+.shop-items {
+display: grid;
+gap: 10px;
+margin: 18px 0;
+}
+
+.shop-item,
+#shop-close {
+padding: 12px 16px;
+border: 1px solid #6d7775;
+border-radius: 12px;
+background: #303739;
+color: white;
+font-weight: bold;
+cursor: pointer;
+}
+
+.shop-item:hover,
+#shop-close:hover {
+background: #46504e;
+}
+
+/* ==========================================
+HIT MARKER
+========================================== */
+
+.hit-marker {
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+color: white;
+font-size: 34px;
+font-weight: bold;
+pointer-events: none;
+user-select: none;
+text-shadow: 0 0 8px black;
+}
+
+/* ==========================================
+MOBILE / SMALL SCREENS
+========================================== */
+
+@media (max-width: 600px) {
+.panel {
+padding: 30px 20px;
+}
+
+.panel h1 {
+letter-spacing: 2px;
+}
+
+#start {
+width: 100%;
+}
+}

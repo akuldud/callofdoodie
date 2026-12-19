@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Call of Doodie</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+<div class="top">
+<div class="logo">LAST CALL</div>
+<div class="stats">
+<span>WAVE <b id="wave">1</b></span>
+<span>KILLS <b id="kills">0</b></span>
+<span>CASH <b id="cash">$0</b></span>
+</div>
+</div>
+
+<div class="bottom">
+<div class="health">HEALTH <b id="health">100</b></div>
+<div class="ammo"><b id="ammo">12</b> / <span id="reserve">60</span></div>
+</div>
+
+<div id="crosshair">+</div>
+<div id="message"></div>
+</div>
+
+<div id="screen">
+<div class="panel">
+<h1>Call of Doodie</h1>
+<p>Survive the incoming waves.</p>
+<button id="start">DEPLOY</button>
+<p class="instructions">
+WASD — Move<br>
+Mouse — Aim<br>
+Left Click — Shoot<br>
+R — Reload<br>
+B — Armory<br>
+ESC — Pause
+</p>
+</div>
+</div>
+
+<div id="shop" aria-hidden="true">
+<div class="shop-panel">
+<h2>ARMORY</h2>
+<p id="shop-cash">$0</p>
+<div class="shop-items">
+<button class="shop-item" data-action="damage">Weapon Damage — $250</button>
+<button class="shop-item" data-action="speed">Movement Speed — $200</button>
+<button class="shop-item" data-action="ammo">+30 Reserve Ammo — $100</button>
+<button class="shop-item" data-action="health">Restore Health — $150</button>
+</div>
+<button id="shop-close">CLOSE / RESUME</button>
+</div>
+</div>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
