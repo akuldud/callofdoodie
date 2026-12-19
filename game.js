@@ -228,6 +228,7 @@ let reloadTime = 0;
 let weaponDamage = 1;
 let movementSpeed = 5;
 let shopOpen = false;
+const isTouchMode = window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
 
 let yaw = 0;
 let pitch = 0;
@@ -479,7 +480,11 @@ function resetGame() {
 }
 
 function requestPointerLock() {
-  canvas.requestPointerLock();
+  if (isTouchMode) {
+    mouseLocked = true;
+    return;
+  }
+  if (canvas.requestPointerLock) canvas.requestPointerLock();
 }
 
 function startGame() {
@@ -758,14 +763,73 @@ document.addEventListener("mousedown", (event) => {
   if (event.button === 0 && playing && mouseLocked) shoot();
 });
 
+if (isTouchMode) {
+  document.querySelectorAll(".move-button").forEach((button) => {
+    const setMovement = (active) => {
+      if (active && playing) keys[button.dataset.key] = true;
+      if (!active) keys[button.dataset.key] = false;
+    };
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      setMovement(true);
+    });
+    button.addEventListener("pointerup", () => setMovement(false));
+    button.addEventListener("pointercancel", () => setMovement(false));
+  });
+
+  const aimPad = document.getElementById("aim-pad");
+  let aimPointerId = null;
+  let previousAimX = 0;
+  let previousAimY = 0;
+  aimPad.addEventListener("pointerdown", (event) => {
+    if (!playing) return;
+    aimPointerId = event.pointerId;
+    previousAimX = event.clientX;
+    previousAimY = event.clientY;
+    aimPad.setPointerCapture(event.pointerId);
+  });
+  aimPad.addEventListener("pointermove", (event) => {
+    if (!playing || event.pointerId !== aimPointerId) return;
+    const deltaX = event.clientX - previousAimX;
+    const deltaY = event.clientY - previousAimY;
+    yaw -= deltaX * 0.005;
+    pitch -= deltaY * 0.004;
+    pitch = THREE.MathUtils.clamp(pitch, -1.45, 1.45);
+    previousAimX = event.clientX;
+    previousAimY = event.clientY;
+  });
+  aimPad.addEventListener("pointerup", (event) => {
+    if (event.pointerId === aimPointerId) aimPointerId = null;
+  });
+  aimPad.addEventListener("pointercancel", () => {
+    aimPointerId = null;
+  });
+
+  document.getElementById("mobile-fire").addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    if (playing) shoot();
+  });
+  document.getElementById("mobile-reload").addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    if (playing) reload();
+  });
+  document.getElementById("mobile-pause").addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    if (playing) pauseGame();
+  });
+}
+
 document.addEventListener("pointerlockchange", () => {
-  mouseLocked = document.pointerLockElement === canvas;
-  if (playing && !mouseLocked && !shopOpen) pauseGame();
-  if (playing && mouseLocked) message.textContent = "";
+  if (!isTouchMode) {
+    mouseLocked = document.pointerLockElement === canvas;
+    if (playing && !mouseLocked && !shopOpen) pauseGame();
+    if (playing && mouseLocked) message.textContent = "";
+  }
 });
 
 canvas.addEventListener("click", () => {
-  if (playing && !mouseLocked) requestPointerLock();
+  if (!isTouchMode && playing && !mouseLocked) requestPointerLock();
 });
 
 document.addEventListener("visibilitychange", () => {
